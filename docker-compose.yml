@@ -1,0 +1,108 @@
+services:
+  macrothele-db:
+    image: postgres:15-alpine
+    container_name: macrothele-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-macrothele_db}
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-postgres} -d ${DB_NAME:-macrothele_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      macrothele_net:
+        ipv4_address: 172.20.0.11
+
+  macrothele-api:
+    build:
+      context: ./macrothele-api
+      dockerfile: Dockerfile
+    container_name: macrothele-api
+    restart: unless-stopped
+    depends_on:
+      macrothele-db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: 3000
+      DB_HOST: macrothele-db
+      DB_PORT: 5432
+      DB_USERNAME: ${DB_USERNAME:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD in .env}
+      DB_NAME: ${DB_NAME:-macrothele_db}
+      DB_SYNCHRONIZE: ${DB_SYNCHRONIZE:-true}
+      DB_SSL: ${DB_SSL:-false}
+      JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET in .env}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-24h}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?Define ENCRYPTION_KEY in .env}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080,http://localhost:5173,http://localhost:3000}
+      SCAN_TARGET_WHITELIST: ${SCAN_TARGET_WHITELIST:-172.20.0.20,172.20.0.30}
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks:
+      macrothele_net:
+        ipv4_address: 172.20.0.10
+
+  macrothele-web:
+    build:
+      context: ./macrothele-web
+      dockerfile: Dockerfile
+      args:
+        VITE_APP_API_URL: /api
+    container_name: macrothele-web
+    restart: unless-stopped
+    depends_on:
+      - macrothele-api
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    volumes:
+      - ./docker/nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      macrothele_net:
+        ipv4_address: 172.20.0.5
+
+  target-vulnerable:
+    image: tleemcjr/metasploitable2
+    container_name: target-vulnerable
+    tty: true
+    stdin_open: true
+    command: >
+      sh -c "rm -f /var/run/apache2.pid /var/run/mysqld/mysqld.pid;
+             grep '^telnet' /etc/inetd.conf > /tmp/inetd.conf && mv /tmp/inetd.conf /etc/inetd.conf;
+             service ssh start;
+             service apache2 start;
+             service mysql start;
+             service xinetd start;
+             tail -f /dev/null"
+    networks:
+      macrothele_net:
+        ipv4_address: 172.20.0.20
+
+  target-aux-web:
+    build:
+      context: ./docker/target-aux-web
+      dockerfile: Dockerfile
+    container_name: target-aux-web
+    restart: unless-stopped
+    networks:
+      macrothele_net:
+        ipv4_address: 172.20.0.30
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  macrothele_net:
+    name: macrothele_net
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

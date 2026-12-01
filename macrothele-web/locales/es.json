@@ -1,0 +1,355 @@
+{
+    "top_bar": {
+        "logout": "Cerrar Sesión",
+        "go_home": "Ir a Inicio / Dashboard"
+    },
+    "landing": {
+        "hero_section": {
+            "heading_prefix": "Plataforma de",
+            "heading_highlight": "Análisis de Vulnerabilidades",
+            "heading_suffix": "y Hardening",
+            "description": "Macrothele centraliza y automatiza el escaneo de puertos, análisis de versiones Nmap y verificación de cabeceras de seguridad OWASP en servidores y redes.",
+            "login_button": "Iniciar Sesión",
+            "register_button": "Registrarse",
+            "nmap_engine": "Motor Nmap NSE",
+            "owasp_hardening": "Hardening OWASP",
+            "mockup": {
+                "tab_report": "Reporte Visual",
+                "tab_terminal": "Consola",
+                "live_demo": "DEMO EN VIVO",
+                "target_label": "Objetivo: 172.20.0.20",
+                "points": "PUNTOS",
+                "detected_ports": "Puertos Detectados (Nmap)",
+                "exposed_port": "Puerto Expuesto (-10 pts)",
+                "http_headers": "Cabeceras de Seguridad HTTP",
+                "terminal_title": "bash - macrothele",
+                "terminal_log_scan": "$ macrothele --scan 172.20.0.20",
+                "terminal_log_init": "[+] Inicializando escáner de puertos Nmap...",
+                "terminal_log_port_mysql": "[!] 3306/tcp ABIERTO - MySQL expuesto (penalización: -10)",
+                "terminal_log_headers": "[+] Inspeccionando cabeceras HTTP OWASP...",
+                "terminal_log_headers_ok": "[+] HSTS y X-Frame-Options PRESENTES",
+                "terminal_log_header_missing": "[!] X-Content-Type-Options AUSENTE (-10 pts)",
+                "terminal_log_complete": "[✓] AUDITORÍA COMPLETADA: NOTA B (85/100)"
+            }
+        },
+        "features_section": {
+            "title": "Funcionalidades de Análisis",
+            "description": "Macrothele realiza auditorías de seguridad completas combinando escaneo de red y análisis de la capa de aplicación web",
+            "nmap": {
+                "title": "Escaneo Nmap & CVEs",
+                "description": "Detección de puertos abiertos, fingerprinting de versiones de servicios y consulta de vulnerabilidades CVE conocidas."
+            },
+            "owasp": {
+                "title": "Cabeceras de Seguridad HTTP",
+                "description": "Verificación automatizada de cabeceras OWASP críticas: Strict-Transport-Security, X-Frame-Options, X-Content-Type-Options y CSP."
+            },
+            "scoring": {
+                "title": "Scoring & Plan de Mitigación",
+                "description": "Algoritmo de puntuación estricto (A-F) con plan de remediaciones técnicas detalladas para cerrar puertos e implementar cabeceras."
+            }
+        },
+        "how_works_section": {
+            "title": "Cómo Funciona Macrothele",
+            "description": "Audita la postura de seguridad de tu infraestructura en 4 sencillos pasos",
+            "cta_button": "Iniciar Auditoría de Seguridad",
+            "steps": {
+                "register": {
+                    "title": "Crea tu Cuenta",
+                    "content": "Regístrate en segundos para acceder al panel de control de seguridad."
+                },
+                "enter_target": {
+                    "title": "Introduce la IP Objetivo",
+                    "content": "Especifica la dirección IPv4 del servidor o host a auditar."
+                },
+                "automated_scan": {
+                    "title": "Escaneo Automatizado",
+                    "content": "El motor analiza puertos TCP con Nmap y examina las cabeceras HTTP."
+                },
+                "report_mitigation": {
+                    "title": "Reporte y Mitigaciones",
+                    "content": "Obtén tu nota A-F y el plan de mitigaciones para resolver las vulnerabilidades."
+                }
+            }
+        },
+        "cta_section": {
+            "title": "¿Listo para Auditar tus Servidores?",
+            "description": "Centraliza tus auditorías de red y aplicación web con trazabilidad completa y criterios deterministas.",
+            "register_button": "Registrarse Ahora",
+            "by_registering": "Al registrarte, aceptas nuestra",
+            "privacy_policy": "Política de Privacidad",
+            "metrics": {
+                "services": "Nmap & OWASP",
+                "hardening": "Hardening Automatizado",
+                "encryption": "Cifrado en Reposo"
+            }
+        }
+    },
+    "auth": {
+        "login": {
+            "title": "Iniciar Sesión",
+            "email_label": "Correo Electrónico",
+            "password_label": "Contraseña",
+            "submit_button": "Acceder",
+            "no_account": "¿No tienes una cuenta?",
+            "register_link": "Regístrate aquí",
+            "success": "¡Inicio de sesión correcto! Redirigiendo...",
+            "session_expired": "Tu sesión ha expirado por seguridad. Por favor, inicia sesión de nuevo.",
+            "error": {
+                "generic": "Correo o contraseña incorrectos. Por favor, reinténtalo."
+            }
+        },
+        "register": {
+            "title": "Crear una Cuenta",
+            "name_label": "Nombre Completo",
+            "email_label": "Correo Electrónico",
+            "password_label": "Contraseña",
+            "confirm_password_label": "Confirmar Contraseña",
+            "submit_button": "Registrarse",
+            "already_have_account": "¿Ya tienes una cuenta?",
+            "login_link": "Inicia sesión",
+            "success": "¡Registro completado con éxito! Redirigiendo...",
+            "error": {
+                "generic": "Ocurrió un error durante el registro. Por favor, reinténtalo."
+            }
+        }
+    },
+    "sidebar": {
+        "profile": "Mi Perfil",
+        "settings": "Ajustes",
+        "history": "Mis Escaneos",
+        "dashboard": "Dashboard"
+    },
+    "dashboard": {
+        "title": "Nuevo Análisis",
+        "description": "Introduce la dirección IPv4 del servidor a analizar. El proceso escaneará los puertos principales y verificará las cabeceras de seguridad.",
+        "input_label": "Dirección IPv4 del Target",
+        "input_placeholder": "Ej: 172.20.0.20",
+        "legal_notice": "Confirmo que tengo autorización explícita para auditar este servidor y asumo la responsabilidad legal del análisis (Acuerdo de Laboratorio Ético).",
+        "start_button": "Iniciar Escaneo",
+        "scan_success": "Análisis completado con éxito",
+        "scan_error": "Error al iniciar el análisis",
+        "error_403_ssrf": "Destino restringido: no se permite auditar redes internas, de loopback o no autorizadas.",
+        "error_503_concurrency": "Servidor ocupado: hay 2 análisis en curso. Reinténtalo en unos segundos.",
+        "error_504_timeout": "El análisis superó el tiempo máximo permitido (120 s) y fue cancelado."
+    },
+    "history": {
+        "title": "Historial de Escaneos",
+        "subtitle": "Historial de análisis de vulnerabilidades y hardening de servidores",
+        "loading": "Cargando historial de análisis...",
+        "search_placeholder": "Buscar por IP o servidor...",
+        "filter_score": "Filtrar por Nota",
+        "grade": "Nota",
+        "swap_selection": "Invertir Selección",
+        "export_csv": "Exportar CSV",
+        "export_json": "Exportar JSON",
+        "export_csv_success": "Historial exportado a CSV con éxito",
+        "export_json_success": "Historial exportado a JSON con éxito",
+        "empty_title": "No hay escaneos todavía",
+        "empty_subtitle": "Inicia un nuevo análisis para auditar la seguridad de un servidor.",
+        "start_scan": "Nuevo Escaneo",
+        "public": "PÚBLICO",
+        "private": "PRIVADO",
+        "view_report": "Ver Reporte",
+        "copy_public_link": "Copiar Enlace Público",
+        "make_public_share": "Hacer Público y Compartir",
+        "delete_confirm_title": "¿Eliminar Reporte?",
+        "delete_confirm_text": "Esta acción es permanente. El reporte se eliminará definitivamente de tu historial y de la base de datos.",
+        "cancel": "Cancelar",
+        "delete": "Eliminar",
+        "delete_success": "Reporte eliminado correctamente",
+        "delete_error": "Error al eliminar el reporte",
+        "load_error": "Error al cargar el historial de escaneos",
+        "share_error": "Error al cambiar la visibilidad del reporte",
+        "share_success": "Enlace público copiado al portapapeles",
+        "public_link_prefix": "Enlace público",
+        "make_private": "El reporte ahora es privado",
+        "compare_disabled_hint": "Se necesitan al menos 2 informes para comparar",
+        "status_completed": "COMPLETADO",
+        "status_partial": "PARCIAL",
+        "status_failed": "FALLIDO",
+        "status_running": "EN CURSO",
+        "table": {
+            "target": "Objetivo (IP/Dominio)",
+            "score": "Nota de Seguridad",
+            "status": "Estado",
+            "date": "Fecha",
+            "visibility": "Visibilidad",
+            "actions": "Acciones"
+        }
+    },
+    "report": {
+        "print_subtitle": "Informe Técnico de Auditoría de Seguridad y Hardening",
+        "public_badge": "REPORTE PÚBLICO",
+        "analyzed_on": "Analizado el",
+        "http_latency": "Latencia HTTP",
+        "export_pdf": "Exportar PDF",
+        "reanalyze": "Re-analizar",
+        "scoring_breakdown_title": "Desglose Matemático del Score (Audit Log)",
+        "scoring_breakdown_subtitle": "Explicabilidad algorítmica del cálculo de riesgo y deducciones aplicadas",
+        "base_score": "Puntuación Base Inicial",
+        "base_score_description": "Puntuación base de partida del motor de análisis",
+        "no_penalties": "Sin penalizaciones detectadas. Configuración de seguridad óptima.",
+        "calculation_formula": "Fórmula Aplicada",
+        "formula_deductions": "Deducciones",
+        "formula_grade": "Nota",
+        "category_cve": "Vulnerabilidad CVE",
+        "category_port": "Puerto Inseguro",
+        "category_header": "Cabecera Web",
+        "category_ssl": "Certificado SSL/TLS",
+        "category_tls": "Cifrado TLS",
+        "copy_link": "Copiar Enlace Público",
+        "copy_snippet_tooltip": "Copiar configuración",
+        "snippet_copied": "Código de configuración copiado al portapapeles",
+        "snippet_prefix": "Configuración",
+        "make_private": "Hacer Privado",
+        "make_public": "Hacer Público",
+        "share_confirm_title": "¿Publicar informe mediante enlace público?",
+        "share_confirm_text": "Cualquier persona con el enlace UUID podrá consultar los resultados técnicos del escaneo (sin mostrar tus datos personales ni correo). Podrás revocar el acceso en cualquier momento.",
+        "share_confirm_button": "Publicar y copiar enlace",
+        "partial_badge": "Calificación parcial / incompleta",
+        "partial_banner_web_unreachable": "Evaluación parcial: el host respondió a nivel de red, pero no expone servicios web HTTP/HTTPS alcanzables en los puertos 80/443 (o agotaron el tiempo límite de 5 s). Solo se ha evaluado la capa de red sin aplicar deducciones de cabeceras ni TLS.",
+        "partial_banner_cve_unverified": "Evaluación parcial: no fue posible consultar el catálogo externo CVE (Vulners inaccesible o servicio sin huella de versión/CPE) en uno o más puertos activos. La calificación es incompleta y requiere revisión manual.",
+        "cve_unverified": "No verificado",
+        "failed_banner": "El análisis no pudo completarse correctamente (estado FAILED). Revisa la conectividad o vuelve a lanzar el escaneo.",
+        "score_unavailable": "Sin puntuación numérica",
+        "diff_unknown_warning": "Al menos uno de los informes seleccionados tiene calificación UNKNOWN (host inalcanzable). No es posible calcular una diferencia numérica válida de puntuación.",
+        "diff_partial_warning": "Advertencia: al menos uno de los informes comparados tiene alcance parcial o evaluación incompleta (PARTIAL). Interpreta la diferencia con cautela.",
+        "diff_delta_unavailable": "N/D (No comparable)",
+        "revoked_title": "Acceso público revocado",
+        "revoked_text": "El propietario ha revocado el acceso público a este informe. Ya no es accesible mediante enlace compartido.",
+        "not_found_title": "Informe no encontrado",
+        "not_found_text": "El informe solicitado no existe, ha sido eliminado o el identificador del enlace no es válido.",
+        "delete": "Eliminar",
+        "score_title": "PUNTUACIÓN DE SEGURIDAD",
+        "target_unreachable": "OBJETIVO INALCANZABLE",
+        "grade_labels": {
+            "A": "Excelente",
+            "B": "Buena Postura",
+            "C": "Atención Requerida",
+            "D": "Riesgo Alto",
+            "F": "Crítico"
+        },
+        "critical_vulnerabilities": "Vulnerabilidades Críticas",
+        "warnings": "Advertencias",
+        "mitigation_plan": "Plan de Mitigación",
+        "raw_data": "Hallazgos y Evidencias Técnicas",
+        "detected_ports": "Puertos Detectados (Nmap)",
+        "port": "Puerto",
+        "protocol": "Protocolo",
+        "state": "Estado",
+        "service": "Servicio / Versión",
+        "cves": "Vulnerabilidades (CVE)",
+        "http_headers": "Cabeceras de Seguridad HTTP",
+        "headers_unreachable": "El escáner no pudo conectar por HTTP para analizar las cabeceras.",
+        "header_missing": "FALTA",
+        "header_present": "PRESENTE",
+        "ssl_title": "Certificado SSL/TLS",
+        "ssl_valid": "VÁLIDO",
+        "ssl_expired": "EXPIRADO / INVÁLIDO",
+        "ssl_none": "NO DETECTADO",
+        "ssl_issuer": "Entidad Emisora",
+        "ssl_days_remaining": "Días restantes",
+        "days_unit": "días",
+        "ssl_unreachable": "No se detectó un certificado SSL/TLS activo en el puerto 443.",
+        "compare_reports": "Comparar Escaneos",
+        "compare_title": "Comparativa y Evolución de Análisis",
+        "diff_base_tag": "Base",
+        "diff_compared_tag": "Comparado",
+        "scan_old": "Análisis Inicial (Base)",
+        "scan_new": "Análisis Reciente (Comparado)",
+        "diff_improved": "Mejoró",
+        "diff_worsened": "Empeoró",
+        "diff_unchanged": "Sin Cambios",
+        "diff_mode_history": "Evolución Temporal de Bastionado (Mismo Objetivo)",
+        "diff_mode_benchmark": "Comparativa Benchmark (Servidores Distintos)",
+        "diff_superior": "Superior",
+        "diff_inferior": "Inferior",
+        "diff_ports_title": "Evolución de Puertos Expuestos",
+        "diff_ports_title_bench": "Diferencias de Puertos y Servicios",
+        "diff_ports_new": "Nuevos Puertos Abiertos (Riesgo)",
+        "diff_ports_closed": "Puertos Cerrados (Solucionado)",
+        "diff_ports_only_b": "Exclusivos de Servidor Comparado",
+        "diff_ports_only_a": "Exclusivos de Servidor Base",
+        "diff_ports_persistent": "Puertos Comunes en Ambos",
+        "diff_headers_title": "Evolución de Cabeceras HTTP",
+        "diff_headers_title_bench": "Diferencias de Cabeceras HTTP",
+        "diff_headers_fixed": "Cabeceras Añadidas (Mejora)",
+        "diff_headers_lost": "Cabeceras Eliminadas (Atención)",
+        "diff_headers_only_b": "Implementadas en Servidor Comparado",
+        "diff_headers_only_a": "Implementadas en Servidor Base",
+        "diff_no_changes": "No se detectaron diferencias significativas entre los dos análisis.",
+        "not_available_title": "Reporte No Disponible",
+        "not_available_text": "Este reporte no existe, ha sido eliminado o el propietario ha revocado su acceso público.",
+        "back_to_home": "Volver al Inicio",
+        "load_error_text": "No se pudo cargar o descifrar el reporte. Es posible que el reporte no exista o haya sido eliminado.",
+        "back_to_history": "Volver al Historial"
+    },
+    "profile": {
+        "title": "Ajustes de Perfil",
+        "edit_profile": {
+            "title": "Editar Perfil",
+            "name": "Nombre",
+            "email": "Correo Electrónico",
+            "save_button": "Guardar Cambios",
+            "success_message": "Perfil actualizado correctamente",
+            "error_message": "Error al actualizar el perfil. Por favor, reinténtalo."
+        },
+        "theme": {
+            "selector_label": "Seleccionar Tema",
+            "options": {
+                "macrotheleDark": "Macrothele Oscuro",
+                "macrotheleLight": "Macrothele Claro"
+            }
+        },
+        "change_password": {
+            "title": "Cambiar Contraseña",
+            "current_password": "Contraseña Actual",
+            "new_password": "Nueva Contraseña",
+            "confirm_password": "Confirmar Nueva Contraseña",
+            "save_button": "Cambiar Contraseña",
+            "success_message": "Contraseña cambiada correctamente",
+            "error_message": "Error al cambiar la contraseña. Por favor, reinténtalo."
+        }
+    },
+    "common": {
+        "all": "Todas las Notas",
+        "close": "Cerrar",
+        "back_to_home": "Volver al Inicio"
+    },
+    "validations": {
+        "invalid_ip": "Introduce una dirección IPv4 válida (ej: 172.20.0.20)",
+        "email": "Introduce un correo electrónico válido",
+        "password": "La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula y un número",
+        "minLength": "Debe tener al menos {length} caracteres",
+        "required": "Campo obligatorio",
+        "passwords_no_match": "Las contraseñas no coinciden"
+    },
+    "privacy_policy": {
+        "title": "Política de Privacidad",
+        "last_updated": "Última actualización: Diciembre 2026",
+        "introduction": {
+            "title": "Introducción",
+            "content": "Esta Política de Privacidad explica cómo Macrothele recopila, utiliza y protege tu información al utilizar nuestra plataforma."
+        },
+        "data_collection": {
+            "title": "Información que Recopilamos",
+            "content": "Al crear una cuenta, recopilamos tu dirección de correo electrónico, nombre de usuario y contraseña encriptada."
+        },
+        "data_usage": {
+            "title": "Uso de la Información",
+            "content": "Utilizamos tu correo electrónico y contraseña para autenticar tu cuenta y proporcionar acceso a nuestra plataforma."
+        },
+        "data_storage": {
+            "title": "Almacenamiento de Datos",
+            "content": "Tu información de cuenta se almacena de forma segura en nuestros servidores con contraseñas encriptadas."
+        },
+        "your_rights": {
+            "title": "Tus Derechos",
+            "content": "Puedes ver y actualizar la información de tu cuenta en cualquier momento a través de la configuración de tu perfil."
+        },
+        "contact": {
+            "title": "Contacto",
+            "content": "Si tienes preguntas sobre esta Política de Privacidad, ponte en contacto con nosotros."
+        }
+    }
+}

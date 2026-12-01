@@ -1,0 +1,355 @@
+{
+    "top_bar": {
+        "logout": "Log Out",
+        "go_home": "Go to Dashboard"
+    },
+    "landing": {
+        "hero_section": {
+            "heading_prefix": "Security Scanning",
+            "heading_highlight": "Vulnerability Analysis",
+            "heading_suffix": "and Hardening Platform",
+            "description": "Macrothele centralizes and automates port scanning, Nmap service versioning, and OWASP security header verification on target servers and networks.",
+            "login_button": "Log In",
+            "register_button": "Register",
+            "nmap_engine": "Nmap NSE Engine",
+            "owasp_hardening": "OWASP Hardening",
+            "mockup": {
+                "tab_report": "Visual Report",
+                "tab_terminal": "Console",
+                "live_demo": "LIVE DEMO",
+                "target_label": "Target: 172.20.0.20",
+                "points": "POINTS",
+                "detected_ports": "Detected Ports (Nmap)",
+                "exposed_port": "Exposed Port (-10 pts)",
+                "http_headers": "HTTP Security Headers",
+                "terminal_title": "bash - macrothele",
+                "terminal_log_scan": "$ macrothele --scan 172.20.0.20",
+                "terminal_log_init": "[+] Initializing Nmap Port Scanner...",
+                "terminal_log_port_mysql": "[!] 3306/tcp OPEN - MySQL Exposed (Risk penalty: -10)",
+                "terminal_log_headers": "[+] Inspecting OWASP HTTP Headers...",
+                "terminal_log_headers_ok": "[+] HSTS & X-Frame-Options PRESENT",
+                "terminal_log_header_missing": "[!] X-Content-Type-Options MISSING (-10 pts)",
+                "terminal_log_complete": "[✓] ASSESSMENT COMPLETE: SCORE B (85/100)"
+            }
+        },
+        "features_section": {
+            "title": "Analysis Features",
+            "description": "Macrothele delivers complete security audits combining network scanning and web application security layer checks",
+            "nmap": {
+                "title": "Nmap Scanning & CVEs",
+                "description": "Open port detection, service version fingerprinting, and known CVE vulnerability lookup."
+            },
+            "owasp": {
+                "title": "HTTP Security Headers",
+                "description": "Automated verification of critical OWASP headers: Strict-Transport-Security, X-Frame-Options, X-Content-Type-Options, and CSP."
+            },
+            "scoring": {
+                "title": "Scoring & Mitigation Plan",
+                "description": "Strict A-F scoring algorithm paired with actionable technical remediation steps to close risky ports and apply headers."
+            }
+        },
+        "how_works_section": {
+            "title": "How Macrothele Works",
+            "description": "Audit the security posture of your infrastructure in 4 simple steps",
+            "cta_button": "Start Security Audit",
+            "steps": {
+                "register": {
+                    "title": "Create Account",
+                    "content": "Sign up in seconds to access the security management dashboard."
+                },
+                "enter_target": {
+                    "title": "Enter Target IP",
+                    "content": "Specify the IPv4 address of the target server or host to audit."
+                },
+                "automated_scan": {
+                    "title": "Automated Scan",
+                    "content": "The engine scans TCP ports via Nmap and inspects HTTP security headers."
+                },
+                "report_mitigation": {
+                    "title": "Report & Mitigations",
+                    "content": "Get your A-F score and actionable mitigation plan to resolve vulnerabilities."
+                }
+            }
+        },
+        "cta_section": {
+            "title": "Ready to Audit Your Target Servers?",
+            "description": "Centralize network and web hardening audits with full traceability and deterministic scoring.",
+            "register_button": "Register Now",
+            "by_registering": "By registering, you agree to our",
+            "privacy_policy": "Privacy Policy",
+            "metrics": {
+                "services": "Nmap & OWASP",
+                "hardening": "Automated Hardening",
+                "encryption": "Encrypted at Rest"
+            }
+        }
+    },
+    "auth": {
+        "login": {
+            "title": "Sign In",
+            "email_label": "Email",
+            "password_label": "Password",
+            "submit_button": "Sign In",
+            "no_account": "Don't have an account?",
+            "register_link": "Sign Up",
+            "success": "Login successful! Redirecting...",
+            "session_expired": "Your session has expired for security reasons. Please sign in again.",
+            "error": {
+                "generic": "Invalid email or password. Please try again."
+            }
+        },
+        "register": {
+            "title": "Create an Account",
+            "name_label": "Full Name",
+            "email_label": "Email",
+            "password_label": "Password",
+            "confirm_password_label": "Confirm Password",
+            "submit_button": "Register",
+            "already_have_account": "Already have an account?",
+            "login_link": "Log In",
+            "success": "Registration successful! Redirecting...",
+            "error": {
+                "generic": "An error occurred during registration. Please try again."
+            }
+        }
+    },
+    "sidebar": {
+        "profile": "Profile",
+        "settings": "Settings",
+        "history": "My Scans",
+        "dashboard": "Dashboard"
+    },
+    "dashboard": {
+        "title": "New Analysis",
+        "description": "Enter the IPv4 address of the target server. The scanner will check main ports and verify HTTP security headers.",
+        "input_label": "Target IPv4 Address",
+        "input_placeholder": "E.g. 172.20.0.20",
+        "legal_notice": "I confirm that I have explicit authorization to audit this server and assume full legal responsibility for the analysis (Ethical Lab Agreement).",
+        "start_button": "Start Scan",
+        "scan_success": "Analysis completed successfully",
+        "scan_error": "Error launching analysis",
+        "error_403_ssrf": "Restricted target: scanning internal, loopback, or unauthorized networks is not permitted.",
+        "error_503_concurrency": "Server busy: 2 scans are already in progress. Please retry in a few seconds.",
+        "error_504_timeout": "The analysis exceeded the maximum allowed time (120 s) and was cancelled."
+    },
+    "history": {
+        "title": "Scan History",
+        "subtitle": "Vulnerability scan and server hardening history",
+        "loading": "Loading scan history...",
+        "search_placeholder": "Search by IP or server...",
+        "filter_score": "Filter by Grade",
+        "grade": "Grade",
+        "swap_selection": "Swap Selection",
+        "export_csv": "Export CSV",
+        "export_json": "Export JSON",
+        "export_csv_success": "History exported to CSV successfully",
+        "export_json_success": "History exported to JSON successfully",
+        "empty_title": "No scans available yet",
+        "empty_subtitle": "Start a new scan to audit a target server's security posture.",
+        "start_scan": "New Scan",
+        "public": "PUBLIC",
+        "private": "PRIVATE",
+        "view_report": "View Report",
+        "copy_public_link": "Copy Public Link",
+        "make_public_share": "Make Public & Share",
+        "delete_confirm_title": "Delete Report?",
+        "delete_confirm_text": "This action is permanent. The report will be permanently removed from your history and database.",
+        "cancel": "Cancel",
+        "delete": "Delete",
+        "delete_success": "Report deleted successfully",
+        "delete_error": "Error deleting report",
+        "load_error": "Error loading scan history",
+        "share_error": "Error updating report visibility",
+        "share_success": "Public link copied to clipboard",
+        "public_link_prefix": "Public link",
+        "make_private": "Report is now private",
+        "compare_disabled_hint": "At least 2 reports are required to compare",
+        "status_completed": "COMPLETED",
+        "status_partial": "PARTIAL",
+        "status_failed": "FAILED",
+        "status_running": "RUNNING",
+        "table": {
+            "target": "Target (IP/Domain)",
+            "score": "Security Rating",
+            "status": "Status",
+            "date": "Date",
+            "visibility": "Visibility",
+            "actions": "Actions"
+        }
+    },
+    "report": {
+        "print_subtitle": "Technical Security Audit & Hardening Report",
+        "public_badge": "PUBLIC REPORT",
+        "analyzed_on": "Analyzed on",
+        "http_latency": "HTTP Latency",
+        "export_pdf": "Export PDF",
+        "reanalyze": "Re-analyze",
+        "scoring_breakdown_title": "Mathematical Score Breakdown (Audit Log)",
+        "scoring_breakdown_subtitle": "Algorithmic explainability of risk scoring and applied deductions",
+        "base_score": "Initial Base Score",
+        "base_score_description": "Initial baseline score of the analysis engine",
+        "no_penalties": "No penalties detected. Optimal security posture.",
+        "calculation_formula": "Applied Formula",
+        "formula_deductions": "Deductions",
+        "formula_grade": "Grade",
+        "category_cve": "CVE Vulnerability",
+        "category_port": "Insecure Port",
+        "category_header": "Web Header",
+        "category_ssl": "SSL/TLS Certificate",
+        "category_tls": "TLS Encryption",
+        "copy_link": "Copy Public Link",
+        "copy_snippet_tooltip": "Copy configuration",
+        "snippet_copied": "Configuration snippet copied to clipboard",
+        "snippet_prefix": "Configuration",
+        "make_private": "Make Private",
+        "make_public": "Make Public",
+        "share_confirm_title": "Publish report with a public link?",
+        "share_confirm_text": "Anyone with the UUID link will be able to view the technical scan results (anonymized, without your personal data or email). You can revoke public access at any time.",
+        "share_confirm_button": "Publish & copy link",
+        "partial_badge": "Partial / incomplete score",
+        "partial_banner_web_unreachable": "Partial evaluation: the host responded on the network layer, but no HTTP/HTTPS web service was reachable on ports 80/443 (or timed out after 5 s). Only the network layer was evaluated with no header or TLS deductions.",
+        "partial_banner_cve_unverified": "Partial evaluation: the external CVE catalog could not be queried (Vulners unreachable or service missing version/CPE fingerprint) on one or more active ports. This grade is incomplete and requires manual review.",
+        "cve_unverified": "Unverified",
+        "failed_banner": "The scan did not finish successfully (FAILED status). Check connectivity and retry the scan.",
+        "score_unavailable": "No numeric score",
+        "diff_unknown_warning": "At least one selected report has an UNKNOWN rating (unreachable host). A valid numeric score difference cannot be calculated.",
+        "diff_partial_warning": "Warning: at least one compared report has partial scope or incomplete evaluation (PARTIAL). Interpret differences carefully.",
+        "diff_delta_unavailable": "N/A (Not comparable)",
+        "revoked_title": "Public access revoked",
+        "revoked_text": "The owner has revoked public access to this report. It is no longer accessible via the shared link.",
+        "not_found_title": "Report not found",
+        "not_found_text": "The requested report does not exist, has been deleted, or the link identifier is invalid.",
+        "delete": "Delete",
+        "score_title": "SECURITY SCORE",
+        "target_unreachable": "TARGET UNREACHABLE",
+        "grade_labels": {
+            "A": "Excellent",
+            "B": "Good Posture",
+            "C": "Attention Required",
+            "D": "High Risk",
+            "F": "Critical"
+        },
+        "critical_vulnerabilities": "Critical Vulnerabilities",
+        "warnings": "Warnings",
+        "mitigation_plan": "Mitigation Plan",
+        "raw_data": "Technical Findings & Evidence",
+        "detected_ports": "Detected Ports (Nmap)",
+        "port": "Port",
+        "protocol": "Protocol",
+        "state": "State",
+        "service": "Service / Version",
+        "cves": "Vulnerabilities (CVE)",
+        "http_headers": "HTTP Security Headers",
+        "headers_unreachable": "The scanner could not connect via HTTP to check security headers.",
+        "header_missing": "MISSING",
+        "header_present": "PRESENT",
+        "ssl_title": "SSL/TLS Certificate",
+        "ssl_valid": "VALID",
+        "ssl_expired": "EXPIRED / INVALID",
+        "ssl_none": "NOT DETECTED",
+        "ssl_issuer": "Certificate Issuer",
+        "ssl_days_remaining": "Days Remaining",
+        "days_unit": "days",
+        "ssl_unreachable": "No active SSL/TLS certificate was detected on port 443.",
+        "compare_reports": "Compare Scans",
+        "compare_title": "Security Scan Comparison & Trend",
+        "diff_base_tag": "Baseline",
+        "diff_compared_tag": "Compared",
+        "scan_old": "Baseline Scan (Initial)",
+        "scan_new": "Recent Scan (Compared)",
+        "diff_improved": "Improved",
+        "diff_worsened": "Worsened",
+        "diff_unchanged": "Unchanged",
+        "diff_mode_history": "Temporal Hardening Evolution (Same Host)",
+        "diff_mode_benchmark": "Security Benchmark Comparison (Different Hosts)",
+        "diff_superior": "Higher",
+        "diff_inferior": "Lower",
+        "diff_ports_title": "Exposed Ports Evolution",
+        "diff_ports_title_bench": "Ports & Services Comparison",
+        "diff_ports_new": "New Open Ports (Risk)",
+        "diff_ports_closed": "Closed Ports (Resolved)",
+        "diff_ports_only_b": "Exclusive to Compared Server",
+        "diff_ports_only_a": "Exclusive to Baseline Server",
+        "diff_ports_persistent": "Ports Common to Both",
+        "diff_headers_title": "HTTP Security Headers Evolution",
+        "diff_headers_title_bench": "HTTP Security Headers Comparison",
+        "diff_headers_fixed": "Headers Implemented (Improved)",
+        "diff_headers_lost": "Headers Removed (Warning)",
+        "diff_headers_only_b": "Implemented on Compared Server",
+        "diff_headers_only_a": "Implemented on Baseline Server",
+        "diff_no_changes": "No significant security differences detected between the two scans.",
+        "not_available_title": "Report Not Available",
+        "not_available_text": "This report does not exist, was deleted, or the owner revoked public access.",
+        "back_to_home": "Back to Home",
+        "load_error_text": "Could not load or decrypt the report. It may no longer exist or was deleted.",
+        "back_to_history": "Back to History"
+    },
+    "profile": {
+        "title": "Profile Settings",
+        "edit_profile": {
+            "title": "Edit Profile",
+            "name": "Name",
+            "email": "Email",
+            "save_button": "Save Changes",
+            "success_message": "Profile updated successfully",
+            "error_message": "Error updating profile. Please try again."
+        },
+        "theme": {
+            "selector_label": "Select Theme",
+            "options": {
+                "macrotheleDark": "Macrothele Dark",
+                "macrotheleLight": "Macrothele Light"
+            }
+        },
+        "change_password": {
+            "title": "Change Password",
+            "current_password": "Current Password",
+            "new_password": "New Password",
+            "confirm_password": "Confirm New Password",
+            "save_button": "Change Password",
+            "success_message": "Password changed successfully",
+            "error_message": "Error changing password. Please try again."
+        }
+    },
+    "common": {
+        "all": "All Grades",
+        "close": "Close",
+        "back_to_home": "Back to Home"
+    },
+    "validations": {
+        "invalid_ip": "Please enter a valid IPv4 address (e.g. 172.20.0.20)",
+        "email": "Please enter a valid email address",
+        "password": "Password must be at least 8 characters long and contain uppercase, lowercase, and numeric characters",
+        "minLength": "Must be at least {length} characters",
+        "required": "Field is required",
+        "passwords_no_match": "Passwords do not match"
+    },
+    "privacy_policy": {
+        "title": "Privacy Policy",
+        "last_updated": "Last updated: December 2026",
+        "introduction": {
+            "title": "Introduction",
+            "content": "This Privacy Policy explains how Macrothele collects, uses, and protects your information when you use our vulnerability analysis platform."
+        },
+        "data_collection": {
+            "title": "Information We Collect",
+            "content": "When you create an account, we collect your email address, username, and encrypted password."
+        },
+        "data_usage": {
+            "title": "How We Use Your Information",
+            "content": "We use your email and password to authenticate your account and provide access to our platform."
+        },
+        "data_storage": {
+            "title": "Data Storage",
+            "content": "Your account information is securely stored on our servers with encrypted passwords."
+        },
+        "your_rights": {
+            "title": "Your Rights",
+            "content": "You can view and update your account information at any time through your profile settings."
+        },
+        "contact": {
+            "title": "Contact Us",
+            "content": "If you have questions about this Privacy Policy, please contact us."
+        }
+    }
+}
