@@ -1,21 +1,17 @@
 # Macrothele Web
 
-Aplicación web PWA desarrollada en Vue 3, TypeScript, Vite y Vuetify 3 para lanzar auditorías de seguridad sobre servidores IPv4, consultar el desglose de puntuación, exportar informes a PDF/CSV/JSON, comparar análisis y compartir resultados mediante enlaces públicos anonimizados.
-
----
+Aplicación web PWA hecha con Vue 3, TypeScript, Vite y Vuetify 3. Permite lanzar auditorías sobre servidores IPv4, revisar el desglose de puntuación y mitigaciones, exportar informes a PDF, CSV y JSON, comparar análisis y compartir enlaces públicos de solo lectura.
 
 ## Stack técnico
 
-- **Framework:** Vue 3 (`<script setup lang="ts">`)
-- **UI y tema:** Vuetify 3, iconos MDI y soporte claro/oscuro (`macrotheleDark` / `macrotheleLight`)
-- **Estado y rutas:** Pinia (`useAuthStore`) y Vue Router 4 con guarda de sesión JWT
-- **Internacionalización:** `vue-i18n` 9 (`locales/es.json` y `locales/en.json`)
-- **PWA y build:** Vite 5 + `vite-plugin-pwa` (Workbox)
-- **Pruebas:** Vitest 3 + `@vue/test-utils`
+- Framework: Vue 3 (`<script setup lang="ts">`)
+- Interfaz y tema: Vuetify 3, iconos MDI y temas `macrotheleDark` y `macrotheleLight`
+- Estado y rutas: Pinia (`useAuthStore`) y Vue Router 4 con guarda JWT
+- Idiomas: `vue-i18n` 9 (`locales/es.json` y `locales/en.json`)
+- PWA y empaquetado: Vite 5 y `vite-plugin-pwa` (Workbox)
+- Pruebas: Vitest 3 y `@vue/test-utils`
 
----
-
-## Estructura modular
+## Estructura principal
 
 ```text
 src/
@@ -28,8 +24,6 @@ src/
 ├── shared/      # Almacenamiento de sesión y store auth
 └── validators/  # Reglas de formulario para IPv4, email y contraseña
 ```
-
----
 
 ## Comandos
 

@@ -137,17 +137,18 @@
       <v-col
         cols="12"
         md="8"
+        class="d-flex"
       >
         <v-row>
           <v-col
             cols="12"
             sm="6"
           >
-            <v-card class="elevation-2 rounded-lg pa-4">
+            <v-card class="fill-height elevation-2 rounded-lg pa-4 d-flex flex-column justify-center">
               <v-card-subtitle class="text-uppercase font-weight-bold text-error">
                 {{ t('report.critical_vulnerabilities') }}
               </v-card-subtitle>
-              <v-card-text class="text-h3 font-weight-black mt-2">
+              <v-card-text class="text-h3 font-weight-black mt-2 flex-grow-0">
                 {{ report.data?.analysis?.criticalIssues?.length || 0 }}
               </v-card-text>
             </v-card>
@@ -156,71 +157,71 @@
             cols="12"
             sm="6"
           >
-            <v-card class="elevation-2 rounded-lg pa-4">
+            <v-card class="fill-height elevation-2 rounded-lg pa-4 d-flex flex-column justify-center">
               <v-card-subtitle class="text-uppercase font-weight-bold text-warning">
                 {{ t('report.warnings') }}
               </v-card-subtitle>
-              <v-card-text class="text-h3 font-weight-black mt-2">
+              <v-card-text class="text-h3 font-weight-black mt-2 flex-grow-0">
                 {{ report.data?.analysis?.warnings?.length || 0 }}
               </v-card-text>
             </v-card>
           </v-col>
         </v-row>
+      </v-col>
+    </v-row>
 
-        <v-row
-          v-if="report.data?.analysis?.mitigations?.length"
-          class="mt-4"
-        >
-          <v-col cols="12">
-            <v-card class="elevation-2 rounded-lg bg-surface">
-              <v-card-title class="text-primary font-weight-bold">
+    <v-row
+      v-if="report.data?.analysis?.mitigations?.length"
+      class="mt-4"
+    >
+      <v-col cols="12">
+        <v-card class="elevation-2 rounded-lg bg-surface">
+          <v-card-title class="text-primary font-weight-bold">
+            <v-icon
+              icon="mdi-shield-check-outline"
+              class="mr-2"
+            />
+            {{ t('report.mitigation_plan') }}
+          </v-card-title>
+          <v-list
+            lines="two"
+            bg-color="transparent"
+          >
+            <v-list-item
+              v-for="(mit, i) in report.data.analysis.mitigations"
+              :key="i"
+            >
+              <template #prepend>
                 <v-icon
-                  icon="mdi-shield-check-outline"
-                  class="mr-2"
+                  :color="mit.type === 'PORT' || mit.type === 'CVE' ? 'error' : mit.type === 'TLS' ? 'purple' : 'warning'"
+                  :icon="mit.type === 'CVE' ? 'mdi-bug-outline' : mit.type === 'TLS' ? 'mdi-lock-alert' : mit.type === 'PORT' ? 'mdi-lan-disconnect' : 'mdi-web-cancel'"
                 />
-                {{ t('report.mitigation_plan') }}
-              </v-card-title>
-              <v-list
-                lines="two"
-                bg-color="transparent"
+              </template>
+              <v-list-item-title class="font-weight-bold">
+                {{ mit.title }}
+              </v-list-item-title>
+              <v-list-item-subtitle class="mt-1">
+                {{ mit.description }}
+              </v-list-item-subtitle>
+              <div
+                v-if="getSnippetForMitigation(mit)"
+                class="mt-2"
               >
-                <v-list-item
-                  v-for="(mit, i) in report.data.analysis.mitigations"
-                  :key="i"
-                >
-                  <template #prepend>
-                    <v-icon
-                      :color="mit.type === 'PORT' || mit.type === 'CVE' ? 'error' : mit.type === 'TLS' ? 'purple' : 'warning'"
-                      :icon="mit.type === 'CVE' ? 'mdi-bug-outline' : mit.type === 'TLS' ? 'mdi-lock-alert' : mit.type === 'PORT' ? 'mdi-lan-disconnect' : 'mdi-web-cancel'"
-                    />
-                  </template>
-                  <v-list-item-title class="font-weight-bold">
-                    {{ mit.title }}
-                  </v-list-item-title>
-                  <v-list-item-subtitle class="mt-1">
-                    {{ mit.description }}
-                  </v-list-item-subtitle>
-                  <div
-                    v-if="getSnippetForMitigation(mit)"
-                    class="mt-2"
-                  >
-                    <div class="pa-3 rounded-lg bg-grey-darken-4 text-mono text-caption d-flex align-center justify-space-between border">
-                      <code class="text-success">{{ getSnippetForMitigation(mit) }}</code>
-                      <v-btn
-                        :title="t('report.copy_snippet_tooltip')"
-                        icon="mdi-content-copy"
-                        size="x-small"
-                        variant="text"
-                        color="primary"
-                        @click="copySnippet(getSnippetForMitigation(mit))"
-                      />
-                    </div>
-                  </div>
-                </v-list-item>
-              </v-list>
-            </v-card>
-          </v-col>
-        </v-row>
+                <div class="pa-3 rounded-lg bg-grey-darken-4 text-mono text-caption d-flex align-center justify-space-between border">
+                  <code class="text-success">{{ getSnippetForMitigation(mit) }}</code>
+                  <v-btn
+                    :title="t('report.copy_snippet_tooltip')"
+                    icon="mdi-content-copy"
+                    size="x-small"
+                    variant="text"
+                    color="primary"
+                    @click="copySnippet(getSnippetForMitigation(mit))"
+                  />
+                </div>
+              </div>
+            </v-list-item>
+          </v-list>
+        </v-card>
       </v-col>
     </v-row>
 
