@@ -9,7 +9,7 @@ Desarrollado como Trabajo de Fin de Máster (TFM) en Ciberseguridad y Privacidad
 ```text
 macrothele/
 ├── docker/
-│   ├── nginx/nginx.conf        # Proxy inverso Nginx (SPA + /api/ con timeouts de 135 s)
+│   ├── nginx/nginx.conf        # Proxy inverso Nginx (SPA + /api/ con timeouts de 135s)
 │   └── target-aux-web/         # Nginx auxiliar de laboratorio (sin cabeceras, TLS caducado, 302)
 ├── docs/                       # Manual de instalación y manual de usuario
 ├── macrothele-api/             # Backend NestJS 11 + TypeORM + PostgreSQL + Nmap
@@ -30,10 +30,10 @@ macrothele/
 
 ## Funcionalidades principales
 
-- Escaneo de red y CVEs con `nmap -sT -sV -F --script vulners --script-args mincvss=0.1 -oX -` vía `execFile` (timeout de `120 s` con `HTTP 504`). Incluye prechequeo de `vulners.com` (`5 s`) y marca `VERIFIED` o `UNVERIFIED` por puerto.
-- Auditoría HTTP y TLS: revisa `Strict-Transport-Security`, `Content-Security-Policy`, `X-Frame-Options` y `X-Content-Type-Options` con `maxRedirects: 0`, junto con el certificado X.509 del puerto `443` (`5 s`).
+- Escaneo de red y CVEs con `nmap -sT -sV -F --script vulners --script-args mincvss=0.1 -oX -` vía `execFile` (timeout de `120s` con `HTTP 504`). Incluye prechequeo de `vulners.com` (`5s`) y marca `VERIFIED` o `UNVERIFIED` por puerto.
+- Auditoría HTTP y TLS: revisa `Strict-Transport-Security`, `Content-Security-Policy`, `X-Frame-Options` y `X-Content-Type-Options` con `maxRedirects: 0`, junto con el certificado X.509 del puerto `443` (`5s`).
 - Puntuación y mitigaciones: escala `0-100` (`A-F`, o `UNKNOWN` si el host no responde), desglose por categorías (`CVE`, `PORT`, `HEADER`, `TLS`), estado `PARTIAL` ante comprobaciones incompletas y pasos de remediación por hallazgo.
-- Seguridad: filtro anti-SSRF con `SCAN_TARGET_WHITELIST`, consentimiento obligatorio (`consent: true`), semáforo (`MAX_CONCURRENT = 2`, `HTTP 503`), rate limit por usuario e IP, JWT `HS256` (`24h`), cifrado en reposo AES-256-GCM, limpieza de informes huérfanos en `RUNNING` (`> 180 s`), control anti-IDOR y compartición pública (`PATCH /api/reports/:id/share`).
+- Seguridad: filtro anti-SSRF con `SCAN_TARGET_WHITELIST`, consentimiento obligatorio (`consent: true`), semáforo (`MAX_CONCURRENT = 2`, `HTTP 503`), rate limit por usuario e IP, JWT `HS256` (`24h`), cifrado en reposo AES-256-GCM, limpieza de informes huérfanos en `RUNNING` (`>180s`), control anti-IDOR y compartición pública (`PATCH /api/reports/:id/share`).
 - Historial y comparador: filtros por IP y nota, exportación a CSV, JSON y PDF (`@media print`), y comparativa entre dos informes con aviso para `UNKNOWN` o `PARTIAL`.
 
 ## Prerrequisitos

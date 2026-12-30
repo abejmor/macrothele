@@ -1,8 +1,8 @@
 {
   "name": "macrothele-api",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "description": "Macrothele Security API - TFM",
-  "author": "",
+  "author": "Antonio Jesús Bejarano Moreno",
   "private": true,
   "license": "UNLICENSED",
   "scripts": {

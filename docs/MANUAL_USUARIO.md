@@ -20,7 +20,7 @@ Para iniciar una auditoría se siguen tres pasos:
 
 1. Escribir la dirección IPv4 del servidor objetivo en el campo **Dirección IPv4 del Target** (por ejemplo, `172.20.0.20` en el laboratorio). El formulario valida el formato IPv4 antes de habilitar el envío.
 2. Marcar la casilla de consentimiento informado, confirmando autorización explícita sobre el servidor. Mientras la casilla no esté marcada o la IP sea inválida, el botón **Iniciar Escaneo** permanece desactivado.
-3. Pulsar **Iniciar Escaneo**. El escaneo suele tardar entre 7 y 15 segundos en el entorno de laboratorio y redirige al informe al finalizar.
+3. Pulsar **Iniciar Escaneo**. El escaneo suele tardar entre 6 y 13 segundos en el entorno de laboratorio y redirige al informe al finalizar.
 
 Si la petición no cumple alguna política de seguridad o disponibilidad, la interfaz muestra una alerta contextual en pantalla:
 
@@ -29,7 +29,7 @@ Si la petición no cumple alguna política de seguridad o disponibilidad, la int
 | `400` | Dirección IPv4 inválida o consentimiento ausente | Aviso de validación de entrada antes de ejecutar Nmap. |
 | `403` | Destino bloqueado por el filtro anti-SSRF | Aviso de dirección prohibida (red local, loopback, link-local, multicast o rango RFC 1918 fuera de lista blanca). |
 | `503` | Límite de concurrencia alcanzado (`MAX_CONCURRENT = 2`) | Alerta ámbar indicando que hay demasiados análisis en curso y que debe reintentarse en unos segundos. |
-| `504` | Tiempo máximo de ejecución superado (`120 s`) | Alerta de error indicando que Nmap excedió el límite permitido. |
+| `504` | Tiempo máximo de ejecución superado (`120s`) | Alerta de error indicando que Nmap excedió el límite permitido. |
 
 ## 3. Interpretación del informe técnico
 
@@ -68,7 +68,7 @@ Desde esta pantalla es posible:
 - Buscar informes por dirección IPv4 desde la caja **Buscar por IP o servidor...**.
 - Filtrar por calificación (`Todas las Notas` o `Nota A` a `Nota F`) mediante el desplegable **Filtrar por Nota**.
 - Exportar el listado del historial pulsando **EXPORTAR CSV** o **EXPORTAR JSON**.
-- Gestionar cada informe desde la columna **Acciones**: el icono del ojo abre el detalle (`/report/:id`), el icono de compartir activa o revoca el enlace público y la papelera solicita confirmación antes de eliminar el registro.
+- Gestionar cada informe desde la columna **Acciones**: el icono del ojo abre el detalle (`/report/:id`), el icono de compartir activa y copia el enlace público (la revocación se realiza desde la vista de detalle del informe) y la papelera solicita confirmación antes de eliminar el registro.
 
 ## 5. Comparativa diferencial entre dos informes
 

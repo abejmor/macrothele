@@ -6,7 +6,7 @@ API REST en NestJS 11 (TypeScript) que orquesta escaneos Nmap con `vulners.nse`,
 
 - Framework: NestJS 11 (TypeScript)
 - Persistencia: PostgreSQL 15 y TypeORM
-- Autenticación: Passport JWT (`HS256`, `24 h`) y `bcryptjs` (coste `10`)
+- Autenticación: Passport JWT (`HS256`, `24h`) y `bcryptjs` (coste `10`)
 - Cifrado en reposo: AES-256-GCM nativo (`crypto`) en formato `iv:authTag:encryptedData`
 - Escaneo y TLS: binario `nmap` mediante `child_process.execFile`, `tls.connect` y `axios` (`maxRedirects: 0`)
 - Seguridad: `helmet`, `express-rate-limit` (`1.000 req / 15 min`), `ValidationPipe`, filtro anti-SSRF, semáforo (`MAX_CONCURRENT = 2`) y consentimiento obligatorio (`consent: true`)

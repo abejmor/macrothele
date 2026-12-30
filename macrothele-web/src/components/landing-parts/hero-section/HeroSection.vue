@@ -156,16 +156,16 @@
                     {{ t('landing.hero_section.mockup.target_label') }}
                   </div>
                   <div class="text-h4 font-weight-black text-info">
-                    B <span class="text-subtitle-1 font-weight-bold text-white">(85/100 {{ t('landing.hero_section.mockup.points') }})</span>
+                    B <span class="text-subtitle-1 font-weight-bold text-white">(80/100 {{ t('landing.hero_section.mockup.points') }})</span>
                   </div>
                 </div>
                 <v-progress-circular
-                  :model-value="85"
+                  :model-value="80"
                   color="info"
                   size="52"
                   width="6"
                 >
-                  <span class="text-caption font-weight-bold text-white">85%</span>
+                  <span class="text-caption font-weight-bold text-white">80%</span>
                 </v-progress-circular>
               </div>
 

@@ -22,7 +22,7 @@ cd macrothele
 
 El directorio raíz contiene los bloques principales del sistema:
 
-- `docker/nginx/nginx.conf`: proxy inverso Nginx que sirve la SPA compilada y redirige `/api/` a `macrothele-api:3000` con tiempos de espera de `135 s`.
+- `docker/nginx/nginx.conf`: proxy inverso Nginx que sirve la SPA compilada y redirige `/api/` a `macrothele-api:3000` con tiempos de espera de `135s`.
 - `docker/target-aux-web/`: contenedor auxiliar de laboratorio (`nginx:alpine`) sin cabeceras OWASP, con certificado TLS caducado y redirección HTTP `302`.
 - `docs/`: manual de instalación (`MANUAL_INSTALACION.md`) y manual de usuario (`MANUAL_USUARIO.md`).
 - `macrothele-api/`: backend en NestJS 11, TypeORM, PostgreSQL y Nmap (`vulners.nse`).
@@ -121,7 +121,7 @@ npm run lint
 npm run build
 ```
 
-El resultado esperado son 15 suites y 164 pruebas en verde (12 unitarias y 3 E2E), con 0 errores de ESLint y 0 errores de compilación.
+El resultado esperado son 15 suites y 164 pruebas en verde (12 unitarias con 124 pruebas y 3 E2E con 40 pruebas), con 0 errores de ESLint y 0 errores de compilación.
 
 ### Frontend (`macrothele-web`)
 

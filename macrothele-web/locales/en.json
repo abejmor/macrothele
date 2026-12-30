@@ -29,7 +29,7 @@
                 "terminal_log_headers": "[+] Inspecting OWASP HTTP Headers...",
                 "terminal_log_headers_ok": "[+] HSTS & X-Frame-Options PRESENT",
                 "terminal_log_header_missing": "[!] X-Content-Type-Options MISSING (-10 pts)",
-                "terminal_log_complete": "[✓] ASSESSMENT COMPLETE: SCORE B (85/100)"
+                "terminal_log_complete": "[✓] ASSESSMENT COMPLETE: SCORE B (80/100)"
             }
         },
         "features_section": {
@@ -45,7 +45,7 @@
             },
             "scoring": {
                 "title": "Scoring & Mitigation Plan",
-                "description": "Strict A-F scoring algorithm paired with actionable technical remediation steps to close risky ports and apply headers."
+                "description": "Strict A-F scoring algorithm paired with practical technical remediation steps to close risky ports and apply headers."
             }
         },
         "how_works_section": {
@@ -67,7 +67,7 @@
                 },
                 "report_mitigation": {
                     "title": "Report & Mitigations",
-                    "content": "Get your A-F score and actionable mitigation plan to resolve vulnerabilities."
+                    "content": "Get your A-F score and concrete mitigation plan to resolve vulnerabilities."
                 }
             }
         },
@@ -333,7 +333,7 @@
         },
         "data_collection": {
             "title": "Information We Collect",
-            "content": "When you create an account, we collect your email address, username, and encrypted password."
+            "content": "When you create an account, we collect your email address, username, and hashed password."
         },
         "data_usage": {
             "title": "How We Use Your Information",
@@ -341,7 +341,7 @@
         },
         "data_storage": {
             "title": "Data Storage",
-            "content": "Your account information is securely stored on our servers with encrypted passwords."
+            "content": "Your account information is securely stored on our servers with hashed passwords."
         },
         "your_rights": {
             "title": "Your Rights",

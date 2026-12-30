@@ -15,7 +15,7 @@ Aplicación web PWA hecha con Vue 3, TypeScript, Vite y Vuetify 3. Permite lanza
 
 ```text
 src/
-├── apis/        # Cliente Axios, timeout de 130 s e interceptor HTTP 401
+├── apis/        # Cliente Axios, timeout de 130s e interceptor HTTP 401
 ├── components/  # Landing, barra superior, selector de idioma y menú lateral
 ├── composables/ # useAlert, useSidebar y useTheme
 ├── modules/     # auth, dashboard, history, report y profile
